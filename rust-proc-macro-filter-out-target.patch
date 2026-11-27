@@ -22,10 +22,9 @@ let's patch meson ourselves for convinience to avoid it
  1 file changed, 15 insertions(+)
 
 diff --git a/mesonbuild/backend/backends.py b/mesonbuild/backend/backends.py
-index 73741a441..191db485d 100644
 --- a/mesonbuild/backend/backends.py
 +++ b/mesonbuild/backend/backends.py
-@@ -1064,6 +1064,21 @@ class Backend:
+@@ -1093,6 +1093,21 @@
              for lt in chain(target.link_targets, target.link_whole_targets):
                  priv_dir = self.get_target_private_dir(lt)
                  commands += compiler.get_include_args(priv_dir, False)
@@ -46,7 +45,4 @@ index 73741a441..191db485d 100644
 +                del commands[i]
          return commands
  
-     def build_target_link_arguments(self, compiler: 'Compiler', deps: T.List[build.Target]) -> T.List[str]:
--- 
-2.42.0
-
+     def build_target_link_arguments(self, compiler: Compiler, deps: T.Iterable[build.BuildTargetTypes]) -> T.List[str]:

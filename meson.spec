@@ -1,13 +1,13 @@
 Summary:	High productivity build system
 Summary(pl.UTF-8):	System budowania o dużej produktywności
 Name:		meson
-Version:	1.10.2
+Version:	1.12.1
 Release:	1
 License:	Apache v2.0
 Group:		Development/Tools
 #Source0Download: https://github.com/mesonbuild/meson/releases/
 Source0:	https://github.com/mesonbuild/meson/releases/download/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	4fd98e2e682effec9e0339ea6912e0f9
+# Source0-md5:	c6eb71722ba220419cbebab8b1bd895f
 Patch0:		%{name}-gtkdocdir.patch
 Patch1:		rust-proc-macro-filter-out-target.patch
 Patch2:		allow-arm-on-arm64.patch
@@ -15,15 +15,15 @@ Patch3:		rpm-macros-pld.patch
 Patch4:		javac-selection.patch
 URL:		https://mesonbuild.com/
 BuildRequires:	ninja >= 1.8.2
-BuildRequires:	python3 >= 1:3.7
-BuildRequires:	python3-modules >= 1:3.7
+BuildRequires:	python3 >= 1:3.10
+BuildRequires:	python3-modules >= 1:3.10
 BuildRequires:	python3-setuptools >= 1:42
 BuildRequires:	rpm-pythonprov
 BuildRequires:	rpmbuild(macros) >= 1.714
 BuildRequires:	sed >= 4.0
-Requires:	python3-devel-tools >= 1:3.7
-Requires:	python3-libs >= 1:3.7
-Requires:	python3-modules >= 1:3.7
+Requires:	python3-devel-tools >= 1:3.10
+Requires:	python3-libs >= 1:3.10
+Requires:	python3-modules >= 1:3.10
 Conflicts:	ninja < 1.8.2
 BuildArch:	noarch
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)

@@ -7,22 +7,17 @@ Makes Java more consistent with other compilers and allows explicit
 selection of Java compiler version and/or provider when building with
 Meson.
 ---
- docs/markdown/Reference-tables.md | 1 +
  mesonbuild/envconfig.py           | 1 +
- 2 files changed, 2 insertions(+)
+ 1 file changed, 1 insertion(+)
 
 diff --git a/mesonbuild/envconfig.py b/mesonbuild/envconfig.py
-index 43fad0cd2..c85d8da90 100644
 --- a/mesonbuild/envconfig.py
 +++ b/mesonbuild/envconfig.py
-@@ -101,6 +101,7 @@ ENV_VAR_COMPILER_MAP: T.Mapping[str, str] = {
-     'rust': 'RUSTC',
-     'vala': 'VALAC',
-     'nasm': 'NASM',
-+    'java': 'JAVAC',
+@@ -108,6 +108,7 @@ ENV_VAR_COMPILER_MAP: T.Mapping[str, ImmutableListProtocol[str]] = {
+     'rust': ['RUSTC'],
+     'vala': ['VALAC'],
+     'nasm': ['NASM'],
++    'java': ['JAVAC'],
  
      # Linkers
-     'c_ld': 'CC_LD',
--- 
-2.51.0
-
+     'c_ld': ['CC_LD'],
